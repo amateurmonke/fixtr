@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fixtr — Premier League, F1 & World Cup Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Newsreader:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#">fixtr</a>
+      <nav class="league-nav" role="tablist">
+        <button class="league-link active" data-league="epl" role="tab" aria-selected="true">Premier League</button>
+        <button class="league-link" data-league="f1"  role="tab" aria-selected="false">Formula 1</button>
+        <button class="league-link" data-league="wc"  role="tab" aria-selected="false">World Cup</button>
+      </nav>
+      <div class="header-actions">
+        <span id="last-scraped" class="last-scraped"></span>
+        <button id="refresh-btn" class="btn btn-ghost btn-sm" title="Re-scrape data">Refresh</button>
+      </div>
+    </div>
+    <div id="stale-banner" class="stale-banner hidden" role="alert">
+      <div class="container">
+        Showing cached data — live scrape failed.
+        <button id="retry-btn" class="btn-inline">Retry</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading skeleton -->
+  <div id="loading-skeleton" class="skeleton-wrap">
+    <div class="container">
+      <div class="skeleton-eyebrow"></div>
+      <div class="skeleton-headline"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-table"></div>
+    </div>
+  </div>
+
+  <main id="app" class="hidden">
+
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow" id="hero-eyebrow">Premier League · 2025-26</div>
+        <h1 class="headline" id="hero-headline">Who wins the title?</h1>
+        <p class="lede" id="hero-lede">
+          A Monte Carlo model of the remaining fixtures. Edit past results,
+          pick upcoming outcomes, and watch the championship race redraw itself.
+        </p>
+        <div class="hero-controls">
+          <div class="control-group">
+            <label for="iterations-select">Runs</label>
+            <select id="iterations-select">
+              <option value="1000">1,000</option>
+              <option value="10000" selected>10,000</option>
+              <option value="50000">50,000</option>
+            </select>
+          </div>
+          <button id="run-sim-btn" class="btn btn-primary btn-lg">Run Simulation</button>
+          <span id="sim-status" class="sim-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <div id="featured-odds-anchor"></div>
+
+    <section class="featured-odds-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Live Odds</div>
+          <h2 class="section-title" id="odds-title">End-of-season probabilities</h2>
+        </div>
+        <div id="featured-odds-wrap" class="featured-odds-wrap">
+          <p class="empty-msg">Run the simulation to see the live odds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-grid-section">
+      <div class="container">
+        <div class="grid-2col">
+
+          <div class="data-block standings-block">
+            <div class="block-head">
+              <div class="section-eyebrow">Standings</div>
+              <h3 class="block-title" id="standings-title">Current table</h3>
+            </div>
+            <div id="zone-legend" class="zone-legend"></div>
+            <div id="standings-wrap"></div>
+          </div>
+
+          <div class="data-block fixtures-block">
+            <div class="block-head">
+              <div class="section-eyebrow">Scenario Builder</div>
+              <h3 class="block-title" id="fixtures-title">Remaining fixtures</h3>
+            </div>
+            <div class="fixture-controls">
+              <div class="gw-nav" id="gw-nav">
+                <button class="gw-arrow" id="gw-prev" aria-label="Previous gameweek">←</button>
+                <span class="gw-label">
+                  <span id="gw-label-text">Gameweek</span>
+                  <input id="gw-input" type="number" min="1" max="38" inputmode="numeric">
+                  <span class="gw-of">of <span id="gw-total">38</span></span>
+                </span>
+                <button class="gw-arrow" id="gw-next" aria-label="Next gameweek">→</button>
+              </div>
+              <div class="fixture-actions">
+                <button id="apply-btn" class="btn btn-secondary btn-sm">Apply</button>
+                <button id="reset-btn" class="btn btn-ghost btn-sm">Reset</button>
+              </div>
+            </div>
+            <div class="adjust-row hidden" id="adjust-row">
+              <span class="adjust-label">Points adjustment</span>
+              <select id="adjust-team" aria-label="Team to adjust"></select>
+              <input id="adjust-points" type="number" step="1" min="-200" max="200" placeholder="-10" aria-label="Points to add or deduct">
+              <button id="adjust-add" class="btn btn-ghost btn-sm">Add</button>
+              <div id="adjust-chips" class="adjust-chips"></div>
+            </div>
+            <div class="gw-meta" id="gw-meta"></div>
+            <div id="fixtures-wrap"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="bracket-section hidden">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Knockout Bracket</div>
+          <h2 class="section-title">Tournament bracket</h2>
+        </div>
+        <div id="bracket-wrap" class="bracket-wrap">
+          <p class="empty-msg">Load World Cup data to see the bracket.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="swing-section" id="swing-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Position Swing</div>
+          <h2 class="section-title" id="swing-section-title">How the table could move after a gameweek</h2>
+        </div>
+        <div class="swing-controls">
+          <span id="swing-gw-label" class="swing-gw-label"></span>
+          <span id="swing-meta" class="swing-meta"></span>
+        </div>
+        <div id="swing-wrap" class="swing-wrap">
+          <p class="empty-msg">Select a gameweek to see the position range every side could end on.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="heatmap-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Position Distribution</div>
+          <h2 class="section-title" id="heatmap-title">Where each side finishes across the simulation</h2>
+        </div>
+        <p class="empty-msg" id="heatmap-empty">Run the simulation to see the position distribution.</p>
+        <div class="chart-wrap hidden" id="heatmap-chart-wrap" style="overflow-x:auto;">
+          <canvas id="heatmap-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>fixtr · Monte Carlo predictions for the Premier League, Formula 1 and the World Cup.</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/standings.js"></script>
+  <script src="/static/js/fixtures.js"></script>
+  <script src="/static/js/swing.js"></script>
+  <script src="/static/js/wc.js"></script>
+  <script src="/static/js/simulation.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

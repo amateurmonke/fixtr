@@ -1,0 +1,188 @@
+{
+ "2023-24": {
+  "champion": "man city",
+  "checkpoints": [
+   {
+    "label": "2023-24 after 100 matches",
+    "leader": "tottenham",
+    "title_top3": [
+     [
+      "man city",
+      77.1
+     ],
+     [
+      "arsenal",
+      11.5
+     ],
+     [
+      "liverpool",
+      9.5
+     ]
+    ],
+    "champion_title_pct": 77.1
+   },
+   {
+    "label": "2023-24 after 188 matches",
+    "leader": "liverpool",
+    "title_top3": [
+     [
+      "man city",
+      46.8
+     ],
+     [
+      "liverpool",
+      31.7
+     ],
+     [
+      "arsenal",
+      21.1
+     ]
+    ],
+    "champion_title_pct": 46.8
+   },
+   {
+    "label": "2023-24 after 283 matches",
+    "leader": "arsenal",
+    "title_top3": [
+     [
+      "man city",
+      48.5
+     ],
+     [
+      "arsenal",
+      28.8
+     ],
+     [
+      "liverpool",
+      22.8
+     ]
+    ],
+    "champion_title_pct": 48.5
+   }
+  ]
+ },
+ "2024-25": {
+  "champion": "liverpool",
+  "checkpoints": [
+   {
+    "label": "2024-25 after 100 matches",
+    "leader": "liverpool",
+    "title_top3": [
+     [
+      "man city",
+      47.7
+     ],
+     [
+      "liverpool",
+      44.5
+     ],
+     [
+      "arsenal",
+      7.2
+     ]
+    ],
+    "champion_title_pct": 44.5
+   },
+   {
+    "label": "2024-25 after 189 matches",
+    "leader": "liverpool",
+    "title_top3": [
+     [
+      "liverpool",
+      86.9
+     ],
+     [
+      "arsenal",
+      12.4
+     ],
+     [
+      "chelsea",
+      0.5
+     ]
+    ],
+    "champion_title_pct": 86.9
+   },
+   {
+    "label": "2024-25 after 289 matches",
+    "leader": "liverpool",
+    "title_top3": [
+     [
+      "liverpool",
+      99.0
+     ],
+     [
+      "arsenal",
+      1.0
+     ],
+     [
+      "nott'm forest",
+      0.0
+     ]
+    ],
+    "champion_title_pct": 99.0
+   }
+  ]
+ },
+ "2025-26": {
+  "champion": "arsenal",
+  "checkpoints": [
+   {
+    "label": "2025-26 after 100 matches",
+    "leader": "arsenal",
+    "title_top3": [
+     [
+      "arsenal",
+      82.0
+     ],
+     [
+      "man city",
+      12.7
+     ],
+     [
+      "liverpool",
+      4.8
+     ]
+    ],
+    "champion_title_pct": 82.0
+   },
+   {
+    "label": "2025-26 after 190 matches",
+    "leader": "arsenal",
+    "title_top3": [
+     [
+      "arsenal",
+      75.8
+     ],
+     [
+      "man city",
+      23.7
+     ],
+     [
+      "liverpool",
+      0.2
+     ]
+    ],
+    "champion_title_pct": 75.8
+   },
+   {
+    "label": "2025-26 after 290 matches",
+    "leader": "arsenal",
+    "title_top3": [
+     [
+      "arsenal",
+      91.8
+     ],
+     [
+      "man city",
+      8.2
+     ],
+     [
+      "man united",
+      0.0
+     ]
+    ],
+    "champion_title_pct": 91.8
+   }
+  ]
+ }
+}
